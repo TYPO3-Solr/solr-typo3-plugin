@@ -56,10 +56,9 @@
     </organization>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <solr.version>10.0.0</solr.version>
+        <solr.version>10.1.0</solr.version>
         <timestamp>${maven.build.timestamp}</timestamp>
         <java.compat.version>21</java.compat.version>
-        <jackson.version>2.19.4</jackson.version>
     </properties>
     <build>
         <plugins>
@@ -164,25 +163,6 @@
             </plugin>
         </plugins>
     </reporting>
-    <dependencyManagement>
-        <dependencies>
-            <!--
-              Import the Jackson BOM so the whole Jackson family (core, databind,
-              annotations, dataformat-smile, dataformat-cbor) is versioned coherently.
-              Individual modules are released independently: bumping a single shared
-              version property to a databind patch release (e.g. 2.21.x) breaks the
-              build because jackson-annotations has no matching release. The BOM keeps
-              them in lockstep and lets Dependabot bump them as one coherent unit.
-            -->
-            <dependency>
-                <groupId>com.fasterxml.jackson</groupId>
-                <artifactId>jackson-bom</artifactId>
-                <version>${jackson.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
-        </dependencies>
-    </dependencyManagement>
     <dependencies>
         <dependency>
             <groupId>org.slf4j</groupId>
@@ -230,148 +210,6 @@
             <artifactId>junit-jupiter</artifactId>
             <version>5.11.4</version>
             <scope>test</scope>
-        </dependency>
-
-
-		<!--  Fix missing version declarations in POM for solr-core:10.0.0 -->
-         <dependency>
-          <groupId>org.apache.solr</groupId>
-          <artifactId>solr-solrj</artifactId>
-          <version>${solr.version}</version>
-        </dependency>
-        <dependency>
-          <groupId>org.apache.solr</groupId>
-          <artifactId>solr-api</artifactId>
-          <version>${solr.version}</version>
-        </dependency>
-        <dependency>
-          <groupId>org.apache.lucene</groupId>
-          <artifactId>lucene-core</artifactId>
-          <version>10.3.2</version>
-        </dependency>
-        <dependency>
-          <groupId>org.apache.lucene</groupId>
-          <artifactId>lucene-queries</artifactId>
-          <version>10.3.2</version>
-        </dependency>
-        <dependency>
-          <groupId>org.apache.lucene</groupId>
-          <artifactId>lucene-analysis-common</artifactId>
-          <version>10.3.2</version>
-        </dependency>
-        <!-- Versions are managed by the imported jackson-bom (see dependencyManagement) -->
-        <dependency>
-          <groupId>com.fasterxml.jackson.core</groupId>
-          <artifactId>jackson-databind</artifactId>
-          <version>${jackson.version}</version>
-        </dependency>
-        <dependency>
-          <groupId>com.fasterxml.jackson.core</groupId>
-          <artifactId>jackson-core</artifactId>
-          <version>${jackson.version}</version>
-        </dependency>
-        <dependency>
-          <groupId>com.fasterxml.jackson.core</groupId>
-          <artifactId>jackson-annotations</artifactId>
-          <version>${jackson.version}</version>
-        </dependency>
-        <dependency>
-          <groupId>com.fasterxml.jackson.dataformat</groupId>
-          <artifactId>jackson-dataformat-smile</artifactId>
-          <version>${jackson.version}</version>
-        </dependency>
-        <dependency>
-          <groupId>com.fasterxml.jackson.dataformat</groupId>
-          <artifactId>jackson-dataformat-cbor</artifactId>
-          <version>${jackson.version}</version>
-        </dependency>
-        <dependency>
-          <groupId>io.opentelemetry</groupId>
-          <artifactId>opentelemetry-api</artifactId>
-          <version>1.62.0</version>
-        </dependency>
-        <dependency>
-          <groupId>io.opentelemetry</groupId>
-          <artifactId>opentelemetry-common</artifactId>
-          <version>1.56.0</version>
-        </dependency>
-        <dependency>
-          <groupId>org.apache.solr</groupId>
-          <artifactId>solr-solrj-streaming</artifactId>
-          <version>${solr.version}</version>
-          <scope>test</scope>
-        </dependency>
-        <dependency>
-          <groupId>org.apache.lucene</groupId>
-          <artifactId>lucene-highlighter</artifactId>
-          <version>10.4.0</version>
-          <scope>test</scope>
-        </dependency>
-        <dependency>
-          <groupId>org.apache.commons</groupId>
-          <artifactId>commons-exec</artifactId>
-          <version>1.6.0</version>
-          <scope>test</scope>
-        </dependency>
-        <dependency>
-          <groupId>org.apache.lucene</groupId>
-          <artifactId>lucene-misc</artifactId>
-          <version>10.3.2</version>
-          <scope>test</scope>
-        </dependency>
-        <dependency>
-          <groupId>org.apache.lucene</groupId>
-          <artifactId>lucene-join</artifactId>
-          <version>10.3.2</version>
-          <scope>test</scope>
-        </dependency>
-        <dependency>
-          <groupId>org.apache.lucene</groupId>
-          <artifactId>lucene-queryparser</artifactId>
-          <version>10.4.0</version>
-          <scope>test</scope>
-        </dependency>
-        <dependency>
-          <groupId>com.carrotsearch</groupId>
-          <artifactId>hppc</artifactId>
-          <version>0.10.0</version>
-          <scope>test</scope>
-        </dependency>
-        <dependency>
-          <groupId>com.github.ben-manes.caffeine</groupId>
-          <artifactId>caffeine</artifactId>
-          <version>3.1.8</version>
-          <scope>test</scope>
-        </dependency>
-        <dependency>
-          <groupId>org.glassfish.jersey.core</groupId>
-          <artifactId>jersey-server</artifactId>
-          <version>3.1.10</version>
-          <scope>test</scope>
-        </dependency>
-        <dependency>
-          <groupId>org.glassfish.jersey.containers</groupId>
-          <artifactId>jersey-container-servlet-core</artifactId>
-          <version>3.1.10</version>
-          <scope>test</scope>
-        </dependency>
-        <dependency>
-          <groupId>org.glassfish.jersey.inject</groupId>
-          <artifactId>jersey-hk2</artifactId>
-          <version>3.1.10</version>
-          <scope>test</scope>
-        </dependency>
-        <dependency>
-          <groupId>org.glassfish.jersey.media</groupId>
-          <artifactId>jersey-media-json-jackson</artifactId>
-          <version>3.1.10</version>
-          <scope>test</scope>
-        </dependency>
-        <dependency>
-          <groupId>commons-io</groupId>
-          <artifactId>commons-io</artifactId>
-          <version>2.20.0</version>
-          <scope>test</scope>
         </dependency>
     </dependencies>
     <repositories>

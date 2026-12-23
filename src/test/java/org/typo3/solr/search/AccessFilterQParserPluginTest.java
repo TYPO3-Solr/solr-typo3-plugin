@@ -18,15 +18,12 @@ package org.typo3.solr.search;
 
 
 import java.io.IOException;
-import java.io.File;
 import java.io.StringReader;
 import java.util.*;
 
-import org.apache.commons.io.FileUtils;
 import org.apache.solr.util.RestTestBase;
 import org.apache.solr.util.RestTestHarness;
-import org.junit.After;
-import org.junit.Before;
+import org.junit.BeforeClass;
 import org.junit.Test;
 import org.noggit.JSONParser;
 import org.noggit.ObjectBuilder;
@@ -39,30 +36,10 @@ public class AccessFilterQParserPluginTest extends RestTestBase {
 
     public static final Logger log = LoggerFactory.getLogger(AccessFilterQParserPluginTest.class);
 
-    @Before
-    public void before() throws Exception {
-        File tmpSolrHome = createTempDir().toFile();
-        FileUtils.copyDirectory(TEST_HOME().toFile(), tmpSolrHome.getAbsoluteFile());
-
-        createJettyAndHarness(
-            tmpSolrHome.getAbsoluteFile().toPath(),
-            "solrconfig.xml",
-            "schema.xml",
-            "/solr",
-            true,
-            null
-        );
-    }
-
-    @After
-    public void after() throws Exception {
-        if (getJetty().isRunning()) {
-            getJetty().stop();
-        }
-        if (restTestHarness != null) {
-            restTestHarness.close();
-        }
-        restTestHarness = null;
+    @BeforeClass
+    public static void beforeClass() throws Exception {
+        // the solr home is only read; Jetty is started and stopped by the class rule of RestTestBase
+        createJettyAndHarness(TEST_HOME(), "solrconfig.xml", "schema.xml");
     }
 
     @Test
