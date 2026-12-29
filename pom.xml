@@ -181,6 +181,43 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
+            <!--
+              Security pins for libraries that solr-test-framework/solr-core pull in
+              transitively (test scope only: none of them is shaded into the plugin
+              jar). Solr 10.0.0 brings versions with known CVEs; keep these on the
+              patched line of the same minor until solr.version is raised.
+            -->
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-bom</artifactId>
+                <version>4.1.142.Final</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.eclipse.jetty</groupId>
+                <artifactId>jetty-bom</artifactId>
+                <version>12.0.42</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.logging.log4j</groupId>
+                <artifactId>log4j-bom</artifactId>
+                <version>2.25.6</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.zookeeper</groupId>
+                <artifactId>zookeeper</artifactId>
+                <version>3.9.7</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.zookeeper</groupId>
+                <artifactId>zookeeper-jute</artifactId>
+                <version>3.9.7</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
     <dependencies>
